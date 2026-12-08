@@ -1,7 +1,7 @@
 {
   "domain": "solarview",
   "name": "SolarView",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "documentation": "https://github.com/ronniedilli/ha-solarview",
   "iot_class": "cloud_polling",
   "config_flow": true,
