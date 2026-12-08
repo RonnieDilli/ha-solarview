@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta
+import logging
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -8,7 +9,15 @@ import aiohttp
 
 from .const import API_V2_BASE, API_V3_BASE, CORE_PARAMS
 
+_LOGGER = logging.getLogger(__name__)
+
 BRT = ZoneInfo("America/Sao_Paulo")
+
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/158.0.0.0 Safari/537.36"
+)
 
 
 class SolarViewAuthError(Exception):
@@ -16,22 +25,24 @@ class SolarViewAuthError(Exception):
 
 
 class SolarViewApiError(Exception):
-    """Erro genérico de comunicação com a SolarView."""
+    """Erro genérico de comunicação ou bloqueio WAF na SolarView."""
 
 
 class SolarViewClient:
     def __init__(self, session: aiohttp.ClientSession, token: str) -> None:
         self._session = session
-        self.token = token.strip()
+        self.token = token.strip().strip('"').strip("'")
 
     @property
     def _headers(self) -> dict[str, str]:
         return {
             "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
             "Content-Type": "application/json",
             "Origin": "https://my.solarview.com.br",
             "Referer": "https://my.solarview.com.br/",
-            "Solarview-Tokenuniversal": self.token,
+            "User-Agent": BROWSER_USER_AGENT,
+            "solarview-tokenuniversal": self.token,
         }
 
     async def _request(self, method: str, url: str, **kwargs: Any) -> Any:
@@ -44,23 +55,55 @@ class SolarViewClient:
                 **kwargs,
             ) as resp:
                 if resp.status in (401, 403):
-                    raise SolarViewAuthError(f"HTTP {resp.status} — token inválido ou expirado")
+                    text = await resp.text()
+                    snippet = text[:300].replace("\n", " ")
+                    _LOGGER.warning(
+                        "SolarView %s %s retornou HTTP %s (Content-Type=%s): %s",
+                        method,
+                        url,
+                        resp.status,
+                        resp.headers.get("Content-Type"),
+                        snippet,
+                    )
+                    lower = text.lower()
+                    if resp.status == 403 and (
+                        "<html" in lower
+                        or "cloudflare" in lower
+                        or "just a moment" in lower
+                    ):
+                        raise SolarViewApiError(
+                            "Bloqueio Cloudflare/WAF (HTTP 403). Veja os logs do HA."
+                        )
+                    raise SolarViewAuthError(
+                        f"HTTP {resp.status} — token inválido ou expirado"
+                    )
+
                 if resp.status >= 400:
                     text = await resp.text()
+                    _LOGGER.warning(
+                        "SolarView %s %s falhou com HTTP %s: %s",
+                        method,
+                        url,
+                        resp.status,
+                        text[:300],
+                    )
                     raise SolarViewApiError(f"HTTP {resp.status}: {text[:200]}")
+
                 data = await resp.json(content_type=None)
                 if isinstance(data, dict) and data.get("error") is True:
                     msg = str(data.get("message", "Erro de autenticação"))
+                    _LOGGER.warning("SolarView %s %s retornou error=true: %s", method, url, msg)
                     if "token" in msg.lower() or "auth" in msg.lower():
                         raise SolarViewAuthError(msg)
                     raise SolarViewApiError(msg)
                 return data
         except aiohttp.ClientError as err:
+            _LOGGER.warning("Erro de rede SolarView em %s %s: %s", method, url, err)
             raise SolarViewApiError(f"Falha de rede: {err}") from err
 
     async def get_units(self) -> list[dict[str, Any]]:
         """Lista todas as UCs acessíveis pelo token (usado na descoberta inicial)."""
-        resp = await self._request("POST", f"{API_V2_BASE}/unitList", data="")
+        resp = await self._request("POST", f"{API_V2_BASE}/unitList", data=b"")
         return resp.get("data", []) if isinstance(resp, dict) else []
 
     async def get_unit_info(self, unit_id: int) -> dict[str, Any]:

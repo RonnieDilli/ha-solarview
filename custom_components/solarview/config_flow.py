@@ -79,7 +79,7 @@ class SolarViewConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            token = user_input[CONF_TOKEN].strip()
+            token = user_input[CONF_TOKEN].strip().strip('"').strip("'")
             client = SolarViewClient(async_get_clientsession(self.hass), token)
             try:
                 units = await client.get_units()
@@ -212,7 +212,7 @@ class SolarViewConfigFlow(ConfigFlow, domain=DOMAIN):
         reauth_entry = self._get_reauth_entry()
 
         if user_input is not None:
-            new_token = user_input[CONF_TOKEN].strip()
+            new_token = user_input[CONF_TOKEN].strip().strip('"').strip("'")
             client = SolarViewClient(async_get_clientsession(self.hass), new_token)
             try:
                 await client.get_units()
@@ -254,7 +254,7 @@ class SolarViewOptionsFlow(OptionsFlow):
         if user_input is not None:
             new_data = dict(entry.data)
 
-            new_token = (user_input.get(CONF_TOKEN) or "").strip()
+            new_token = (user_input.get(CONF_TOKEN) or "").strip().strip('"').strip("'")
             if new_token:
                 client = SolarViewClient(async_get_clientsession(self.hass), new_token)
                 try:

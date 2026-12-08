@@ -32,7 +32,7 @@
     },
     "error": {
       "invalid_auth": "Token inválido ou expirado.",
-      "cannot_connect": "Falha ao conectar à API da SolarView.",
+      "cannot_connect": "Falha ao conectar à API da SolarView (verifique os logs).",
       "no_units": "Nenhuma usina encontrada para este token.",
       "invalid_inverter_ids": "Informe apenas números inteiros separados por vírgula."
     },
@@ -57,7 +57,7 @@
     },
     "error": {
       "invalid_auth": "Token inválido ou expirado.",
-      "cannot_connect": "Falha ao conectar à API da SolarView.",
+      "cannot_connect": "Falha ao conectar à API da SolarView (verifique os logs).",
       "invalid_inverter_ids": "Informe apenas números inteiros separados por vírgula."
     }
   },

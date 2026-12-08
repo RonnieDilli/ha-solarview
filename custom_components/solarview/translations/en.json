@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to SolarView",
+        "description": "Sign in at https://my.solarview.com.br and paste the `ckTkU` cookie value below (DevTools → Application → Cookies).",
+        "data": {
+          "token": "Universal token (ckTkU)"
+        }
+      },
+      "select_unit": {
+        "title": "Select Power Plant",
+        "description": "Choose the consumer unit discovered on your account.",
+        "data": {
+          "consumer_unit_id": "Consumer Unit"
+        }
+      },
+      "inverter": {
+        "title": "Inverter ID",
+        "description": "Could not auto-detect the inverter (no telemetry in the last 2 days). Enter inverter ID(s) separated by commas.",
+        "data": {
+          "inverter_ids": "Inverter ID(s)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renew SolarView Token",
+        "description": "Your `ckTkU` token expired. Paste the new token below or click your Bookmarklet pointing to:\n\n`{webhook_url}`",
+        "data": {
+          "token": "New token (ckTkU)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid or expired token.",
+      "cannot_connect": "Failed to connect to SolarView API (check Home Assistant logs).",
+      "no_units": "No consumer units found for this token.",
+      "invalid_inverter_ids": "Enter integer IDs separated by commas."
+    },
+    "abort": {
+      "already_configured": "This consumer unit is already configured.",
+      "reauth_successful": "Token updated successfully."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SolarView Options",
+        "description": "Webhook URL for 1-click Bookmarklet token refresh:\n`{webhook_url}`",
+        "data": {
+          "scan_interval_minutes": "Update interval (minutes)",
+          "daytime_only": "Update during daytime only (solar elevation > -2°)",
+          "inverter_ids": "Inverter ID(s)",
+          "history_start_date": "History start date (optional — defaults to install date)",
+          "token": "Update ckTkU token manually (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid or expired token.",
+      "cannot_connect": "Failed to connect to SolarView API (check Home Assistant logs).",
+      "invalid_inverter_ids": "Enter integer IDs separated by commas."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "ac_power": { "name": "AC Power" },
+      "dc_power": { "name": "DC Power" },
+      "inverter_efficiency": { "name": "Inverter Efficiency" },
+      "inverter_temperature": { "name": "Inverter Temperature" },
+      "total_energy": { "name": "Total Generated Energy" },
+      "today_energy": { "name": "Today's Generation" },
+      "today_expected_energy": { "name": "Today's Expected Generation" },
+      "today_performance": { "name": "Today's Performance" },
+      "today_specific_yield": { "name": "Today's Specific Yield" },
+      "monthly_expected_energy": { "name": "Monthly Expected Generation" },
+      "plant_status": { "name": "Plant Status" },
+      "total_savings": { "name": "Total Savings" },
+      "co2_avoided": { "name": "CO₂ Avoided" },
+      "equivalent_trees": { "name": "Equivalent Trees" }
+    }
+  }
+}

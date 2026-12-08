@@ -6,7 +6,11 @@ from pathlib import Path
 from typing import Any
 
 from homeassistant.components.recorder import get_instance
-from homeassistant.components.recorder.models import StatisticData, StatisticMetaData
+from homeassistant.components.recorder.models import (
+    StatisticData,
+    StatisticMeanType,
+    StatisticMetaData,
+)
 from homeassistant.components.recorder.statistics import (
     async_add_external_statistics,
     get_last_statistics,
@@ -14,15 +18,9 @@ from homeassistant.components.recorder.statistics import (
 )
 from homeassistant.const import UnitOfEnergy
 from homeassistant.core import HomeAssistant
+from homeassistant.util.unit_conversion import EnergyConverter
 
 from .const import DOMAIN, PARAM_ENERGY_TOTAL
-
-try:
-    from homeassistant.components.recorder.models import StatisticMeanType
-
-    _META_MEAN_KWARGS: dict[str, Any] = {"mean_type": StatisticMeanType.NONE}
-except ImportError:
-    _META_MEAN_KWARGS = {"has_mean": False}
 
 
 def statistic_id_for_inverter(inverter_id: int) -> str:
@@ -152,11 +150,12 @@ async def async_import_param13_points(
 
     metadata = StatisticMetaData(
         has_sum=True,
+        mean_type=StatisticMeanType.NONE,
         name=f"SolarView {unit_name} (Inversor {inverter_id})",
         source=DOMAIN,
         statistic_id=stat_id,
+        unit_class=EnergyConverter.UNIT_CLASS,
         unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
-        **_META_MEAN_KWARGS,
     )
     async_add_external_statistics(hass, metadata, stats)
     return len(stats)

@@ -2,81 +2,81 @@
   "config": {
     "step": {
       "user": {
-        "title": "Conectar à SolarView",
-        "description": "Faça login em https://my.solarview.com.br e cole abaixo o valor do cookie `ckTkU` (DevTools → Application → Cookies).",
+        "title": "Connect to SolarView",
+        "description": "Sign in at https://my.solarview.com.br and paste the `ckTkU` cookie value below (DevTools → Application → Cookies).",
         "data": {
-          "token": "Token universal (ckTkU)"
+          "token": "Universal token (ckTkU)"
         }
       },
       "select_unit": {
-        "title": "Selecionar Usina",
-        "description": "Escolha a unidade consumidora descoberta automaticamente na sua conta.",
+        "title": "Select Power Plant",
+        "description": "Choose the consumer unit discovered on your account.",
         "data": {
-          "consumer_unit_id": "Unidade Consumidora"
+          "consumer_unit_id": "Consumer Unit"
         }
       },
       "inverter": {
-        "title": "ID do Inversor",
-        "description": "Não foi possível detectar o inversor automaticamente (sem telemetria nos últimos 2 dias). Informe o(s) ID(s) separados por vírgula.",
+        "title": "Inverter ID",
+        "description": "Could not auto-detect the inverter (no telemetry in the last 2 days). Enter inverter ID(s) separated by commas.",
         "data": {
-          "inverter_ids": "ID(s) do(s) inversor(es)"
+          "inverter_ids": "Inverter ID(s)"
         }
       },
       "reauth_confirm": {
-        "title": "Renovar token da SolarView",
-        "description": "O token `ckTkU` expirou. Cole o novo valor abaixo ou clique no seu Bookmarklet apontando para:\n\n`{webhook_url}`",
+        "title": "Renew SolarView Token",
+        "description": "Your `ckTkU` token expired. Paste the new token below or click your Bookmarklet pointing to:\n\n`{webhook_url}`",
         "data": {
-          "token": "Novo token (ckTkU)"
+          "token": "New token (ckTkU)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Token inválido ou expirado.",
-      "cannot_connect": "Falha ao conectar à API da SolarView.",
-      "no_units": "Nenhuma usina encontrada para este token.",
-      "invalid_inverter_ids": "Informe apenas números inteiros separados por vírgula."
+      "invalid_auth": "Invalid or expired token.",
+      "cannot_connect": "Failed to connect to SolarView API (check Home Assistant logs).",
+      "no_units": "No consumer units found for this token.",
+      "invalid_inverter_ids": "Enter integer IDs separated by commas."
     },
     "abort": {
-      "already_configured": "Esta unidade consumidora já está configurada.",
-      "reauth_successful": "Token atualizado com sucesso."
+      "already_configured": "This consumer unit is already configured.",
+      "reauth_successful": "Token updated successfully."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Opções da SolarView",
-        "description": "Webhook para renovação em 1 clique via Bookmarklet:\n`{webhook_url}`",
+        "title": "SolarView Options",
+        "description": "Webhook URL for 1-click Bookmarklet token refresh:\n`{webhook_url}`",
         "data": {
-          "scan_interval_minutes": "Intervalo de atualização (minutos)",
-          "daytime_only": "Atualizar apenas durante o dia (elevação solar > -2°)",
-          "inverter_ids": "ID(s) do(s) inversor(es)",
-          "history_start_date": "Data inicial do histórico (opcional — padrão: data de instalação)",
-          "token": "Atualizar token ckTkU manualmente (opcional)"
+          "scan_interval_minutes": "Update interval (minutes)",
+          "daytime_only": "Update during daytime only (solar elevation > -2°)",
+          "inverter_ids": "Inverter ID(s)",
+          "history_start_date": "History start date (optional — defaults to install date)",
+          "token": "Update ckTkU token manually (optional)"
         }
       }
     },
     "error": {
-      "invalid_auth": "Token inválido ou expirado.",
-      "cannot_connect": "Falha ao conectar à API da SolarView.",
-      "invalid_inverter_ids": "Informe apenas números inteiros separados por vírgula."
+      "invalid_auth": "Invalid or expired token.",
+      "cannot_connect": "Failed to connect to SolarView API (check Home Assistant logs).",
+      "invalid_inverter_ids": "Enter integer IDs separated by commas."
     }
   },
   "entity": {
     "sensor": {
-      "ac_power": { "name": "Potência CA" },
-      "dc_power": { "name": "Potência CC" },
-      "inverter_efficiency": { "name": "Eficiência do inversor" },
-      "inverter_temperature": { "name": "Temperatura do inversor" },
-      "total_energy": { "name": "Energia total gerada" },
-      "today_energy": { "name": "Geração hoje" },
-      "today_expected_energy": { "name": "Geração esperada hoje" },
-      "today_performance": { "name": "Performance hoje" },
-      "today_specific_yield": { "name": "Rendimento específico hoje" },
-      "monthly_expected_energy": { "name": "Meta mensal esperada" },
-      "plant_status": { "name": "Status da usina" },
-      "total_savings": { "name": "Economia acumulada" },
-      "co2_avoided": { "name": "CO₂ evitado" },
-      "equivalent_trees": { "name": "Árvores equivalentes" }
+      "ac_power": { "name": "AC Power" },
+      "dc_power": { "name": "DC Power" },
+      "inverter_efficiency": { "name": "Inverter Efficiency" },
+      "inverter_temperature": { "name": "Inverter Temperature" },
+      "total_energy": { "name": "Total Generated Energy" },
+      "today_energy": { "name": "Today's Generation" },
+      "today_expected_energy": { "name": "Today's Expected Generation" },
+      "today_performance": { "name": "Today's Performance" },
+      "today_specific_yield": { "name": "Today's Specific Yield" },
+      "monthly_expected_energy": { "name": "Monthly Expected Generation" },
+      "plant_status": { "name": "Plant Status" },
+      "total_savings": { "name": "Total Savings" },
+      "co2_avoided": { "name": "CO₂ Avoided" },
+      "equivalent_trees": { "name": "Equivalent Trees" }
     }
   }
 }
