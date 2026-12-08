@@ -1,0 +1,10 @@
+{
+  "domain": "solarview",
+  "name": "SolarView",
+  "version": "0.1.0",
+  "documentation": "https://github.com/ronniedilli/ha-solarview",
+  "iot_class": "cloud_polling",
+  "config_flow": true,
+  "dependencies": ["recorder", "webhook", "sun"],
+  "codeowners": ["@ronniedilli"]
+}

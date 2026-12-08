@@ -1,0 +1,1 @@
+javascript:(()=>{const m=document.cookie.match(/(?:^| )ckTkU=([^;]+)/);if(!m)return alert('Cookie ckTkU não encontrado. Faça login em my.solarview.com.br primeiro.');const token=decodeURIComponent(m[1]);fetch('COLE_A_URL_DO_WEBHOOK_AQUI',{method:'POST',mode:'no-cors',body:JSON.stringify({token})}).then(()=>alert('Token enviado para o Home Assistant!'));})();

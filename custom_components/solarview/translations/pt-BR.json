@@ -1,0 +1,82 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar à SolarView",
+        "description": "Faça login em https://my.solarview.com.br e cole abaixo o valor do cookie `ckTkU` (DevTools → Application → Cookies).",
+        "data": {
+          "token": "Token universal (ckTkU)"
+        }
+      },
+      "select_unit": {
+        "title": "Selecionar Usina",
+        "description": "Escolha a unidade consumidora descoberta automaticamente na sua conta.",
+        "data": {
+          "consumer_unit_id": "Unidade Consumidora"
+        }
+      },
+      "inverter": {
+        "title": "ID do Inversor",
+        "description": "Não foi possível detectar o inversor automaticamente (sem telemetria nos últimos 2 dias). Informe o(s) ID(s) separados por vírgula.",
+        "data": {
+          "inverter_ids": "ID(s) do(s) inversor(es)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Renovar token da SolarView",
+        "description": "O token `ckTkU` expirou. Cole o novo valor abaixo ou clique no seu Bookmarklet apontando para:\n\n`{webhook_url}`",
+        "data": {
+          "token": "Novo token (ckTkU)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Token inválido ou expirado.",
+      "cannot_connect": "Falha ao conectar à API da SolarView.",
+      "no_units": "Nenhuma usina encontrada para este token.",
+      "invalid_inverter_ids": "Informe apenas números inteiros separados por vírgula."
+    },
+    "abort": {
+      "already_configured": "Esta unidade consumidora já está configurada.",
+      "reauth_successful": "Token atualizado com sucesso."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções da SolarView",
+        "description": "Webhook para renovação em 1 clique via Bookmarklet:\n`{webhook_url}`",
+        "data": {
+          "scan_interval_minutes": "Intervalo de atualização (minutos)",
+          "daytime_only": "Atualizar apenas durante o dia (elevação solar > -2°)",
+          "inverter_ids": "ID(s) do(s) inversor(es)",
+          "history_start_date": "Data inicial do histórico (opcional — padrão: data de instalação)",
+          "token": "Atualizar token ckTkU manualmente (opcional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Token inválido ou expirado.",
+      "cannot_connect": "Falha ao conectar à API da SolarView.",
+      "invalid_inverter_ids": "Informe apenas números inteiros separados por vírgula."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "ac_power": { "name": "Potência CA" },
+      "dc_power": { "name": "Potência CC" },
+      "inverter_efficiency": { "name": "Eficiência do inversor" },
+      "inverter_temperature": { "name": "Temperatura do inversor" },
+      "total_energy": { "name": "Energia total gerada" },
+      "today_energy": { "name": "Geração hoje" },
+      "today_expected_energy": { "name": "Geração esperada hoje" },
+      "today_performance": { "name": "Performance hoje" },
+      "today_specific_yield": { "name": "Rendimento específico hoje" },
+      "monthly_expected_energy": { "name": "Meta mensal esperada" },
+      "plant_status": { "name": "Status da usina" },
+      "total_savings": { "name": "Economia acumulada" },
+      "co2_avoided": { "name": "CO₂ evitado" },
+      "equivalent_trees": { "name": "Árvores equivalentes" }
+    }
+  }
+}

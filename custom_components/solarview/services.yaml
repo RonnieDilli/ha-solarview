@@ -1,0 +1,59 @@
+import_history:
+  name: Importar histórico para o Painel de Energia
+  description: >-
+    Importa a série histórica do parâmetro 13 (odômetro em kWh) para as estatísticas
+    externas do Home Assistant. No modo automático, usa arquivos JSON locais se existirem;
+    caso contrário, busca via API em lotes a partir da data de instalação da usina.
+  fields:
+    source:
+      name: Origem dos dados
+      description: Automático (local com fallback para API), apenas local ou apenas API.
+      default: auto
+      selector:
+        select:
+          options:
+            - label: Automático (local → API desde a data inicial)
+              value: auto
+            - label: Apenas arquivos JSON locais
+              value: local
+            - label: Apenas API SolarView (em lotes)
+              value: api
+    folder:
+      name: Pasta local (dentro de /config)
+      description: Pasta verificada nos modos "auto" e "local".
+      default: solarview_import
+      selector:
+        text:
+    start_date:
+      name: Data inicial (YYYY-MM-DD)
+      description: Opcional. Sobrescreve a data das Opções e o consumerUnitInstallDate do unitList.
+      selector:
+        text:
+    chunk_days:
+      name: Tamanho do lote da API (dias)
+      description: Quantidade de dias por requisição ao buscar histórico via API.
+      default: 90
+      selector:
+        number:
+          min: 7
+          max: 365
+          mode: box
+    unit_id:
+      name: ID da Unidade Consumidora
+      description: Opcional. Se vazio, importa para todas as usinas configuradas.
+      selector:
+        number:
+          min: 1
+          mode: box
+
+reconcile_now:
+  name: Reconciliar últimos 3 dias agora
+  description: Força a busca imediata de D-3 até hoje (mesma rotina das 01:10), ignorando filtro noturno.
+  fields:
+    unit_id:
+      name: ID da Unidade Consumidora
+      description: Opcional. Se vazio, reconcilia todas as usinas configuradas.
+      selector:
+        number:
+          min: 1
+          mode: box
